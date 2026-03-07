@@ -102,7 +102,7 @@
     display: flex; align-items: center; gap: 4px;
     list-style: none;
   }
-  .nav-links a {
+  .nav-links a, .names {
     display: flex; align-items: center; gap: 5px;
     padding: 6px 14px;
     border-radius: 8px;
@@ -111,6 +111,18 @@
     text-decoration: none;
     transition: all 0.15s;
   }
+
+  .names_nav {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1.5px solid var(--plume-red); border-radius: 100px;
+  font-family: var(--font); font-size: 0.875rem; font-weight: 500;
+  color: var(--plume-red); cursor: pointer; transition: all 0.2s;
+  white-space: nowrap; text-decoration: none;
+}
+.names_nav:hover { background: var(--plume-red); color: white; }
+
   .nav-links a:hover { background: var(--gray-100); color: var(--black); }
   .nav-links a.active {
     background: var(--gray-100); color: var(--black);

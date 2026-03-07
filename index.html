@@ -122,11 +122,14 @@
         <li><a href="#">Resources</a></li>
       </ul>
 
-
-       <li><a href="my-names.html" onclick="goToMyNames(event)">My Plume Names</a></li>
-       <button class="connect-btn" id="connectBtn" onclick="toggleWallet()">
-        <span id="connectLabel">Connect Wallet</span>
-      </button>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <a class="names_nav" href="my-names.html" onclick="goToMyNames(event)"
+          >My Plume Names</a
+        >
+        <button class="connect-btn" id="connectBtn" onclick="toggleWallet()">
+          <span id="connectLabel">Connect Wallet</span>
+        </button>
+      </div>
     </nav>
 
     <!-- Main -->
@@ -206,7 +209,9 @@
           <div class="sbar-label">Max Length</div>
         </div>
       </div>
-      <p id="builder"><i>Contributed by <b style="color: #FF3D00;">nze.plume</b></i></p>
+      <p id="builder">
+        <i>Contributed by <b style="color: #ff3d00">nze.plume</b></i>
+      </p>
     </main>
 
     <!-- ── Register Modal ── -->

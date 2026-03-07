@@ -593,6 +593,7 @@
       contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
 
       setBtn(true);
+      sessionStorage.setItem("pns_wallet", walletAddress); 
       showToast('Wallet connected!', 'success');
       
 
@@ -605,6 +606,7 @@
   function disconnectWallet() {
     walletAddress = '';
     provider = signer = contract = null || false;
+    sessionStorage.removeItem("pns_wallet");
     setBtn(false);
     showToast('Wallet disconnected', 'error');
   }
@@ -913,11 +915,11 @@
       return;
     }
     sessionStorage.setItem("pns_wallet", walletAddress);
-    window.open("./my-names.html", "_blank");
+    window.open("./my-names.html");
   }
 
-  window.addEventListener('load', () => {
-    updateStats();
 
-   
+
+  window.addEventListener('load', () => {
+    updateStats();  
   });

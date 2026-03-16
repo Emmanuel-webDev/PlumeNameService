@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PNS · Plume Name Service</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Perspective grid bg -->
+    <div class="grid-bg">
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F9F9F9" stop-opacity="0" />
+            <stop offset="100%" stop-color="#F9F9F9" stop-opacity="1" />
+          </linearGradient>
+        </defs>
+        <!-- Perspective lines converging to vanishing point ~720,280 -->
+        <g stroke="#ccc" stroke-width="0.6" opacity="0.5">
+          <!-- Horizontal lines -->
+          <line x1="0" y1="200" x2="1440" y2="200" />
+          <line x1="0" y1="260" x2="1440" y2="260" />
+          <line x1="0" y1="320" x2="1440" y2="320" />
+          <line x1="0" y1="380" x2="1440" y2="380" />
+          <line x1="0" y1="440" x2="1440" y2="440" />
+          <line x1="0" y1="500" x2="1440" y2="500" />
+          <line x1="0" y1="560" x2="1440" y2="560" />
+          <line x1="0" y1="620" x2="1440" y2="620" />
+          <line x1="0" y1="680" x2="1440" y2="680" />
+          <line x1="0" y1="740" x2="1440" y2="740" />
+          <line x1="0" y1="800" x2="1440" y2="800" />
+          <!-- Vertical converging lines from top -->
+          <line x1="120" y1="0" x2="120" y2="900" />
+          <line x1="240" y1="0" x2="240" y2="900" />
+          <line x1="360" y1="0" x2="360" y2="900" />
+          <line x1="480" y1="0" x2="480" y2="900" />
+          <line x1="600" y1="0" x2="600" y2="900" />
+          <line x1="720" y1="0" x2="720" y2="900" />
+          <line x1="840" y1="0" x2="840" y2="900" />
+          <line x1="960" y1="0" x2="960" y2="900" />
+          <line x1="1080" y1="0" x2="1080" y2="900" />
+          <line x1="1200" y1="0" x2="1200" y2="900" />
+          <line x1="1320" y1="0" x2="1320" y2="900" />
+          <!-- Diagonal perspective lines from vanishing point -->
+          <line x1="720" y1="280" x2="0" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="180" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="360" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="540" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="720" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="900" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="1080" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="1260" y2="900" opacity="0.4" />
+          <line x1="720" y1="280" x2="1440" y2="900" opacity="0.4" />
+          <!-- Left diagonals -->
+          <line x1="720" y1="280" x2="0" y2="600" opacity="0.3" />
+          <line x1="720" y1="280" x2="0" y2="400" opacity="0.3" />
+          <!-- Right diagonals -->
+          <line x1="720" y1="280" x2="1440" y2="600" opacity="0.3" />
+          <line x1="720" y1="280" x2="1440" y2="400" opacity="0.3" />
+        </g>
+        <!-- Fade overlay -->
+        <rect x="0" y="0" width="1440" height="900" fill="url(#fadeBottom)" />
+      </svg>
+    </div>
+
+    <!-- Red corner accents -->
+    <div class="corner-accent corner-tl"></div>
+    <div class="corner-accent corner-br"></div>
+
+    <!-- Nav -->
+    <nav>
+      <a class="logo" href="#">
+        <img
+          width="94"
+          loading="lazy"
+          alt=""
+          src="https://cdn.prod.website-files.com/670fc97cba6a0b3f2e579538/67406fce2fbf3bd41918a4ce_Logo.png"
+        />
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="#" class="active">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+            Home
+          </a>
+        </li>
+        <li><a href="#">Ecosystem</a></li>
+        <li><a href="#">Developers</a></li>
+        <li><a href="#">Resources</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 10px">
+        <a class="names_nav" href="my-names.html" onclick="goToMyNames(event)"
+          >My Plume Names</a
+        >
+        <button class="connect-btn" id="connectBtn" onclick="toggleWallet()">
+          <span id="connectLabel">Connect Wallet</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main>
+      <div class="hero">
+        <div class="hero-icon">
+          <img
+            src="https://cdn.prod.website-files.com/670fc97cba6a0b3f2e579538/697a38ee26b684c74c3f8f4d_Logo.svg"
+            loading="lazy"
+            alt=""
+            class="plume-logo"
+          />
+        </div>
+        <h1>Your name on<br />Plume Chain</h1>
+        <p>Claim your .plume domain — short, memorable, yours forever.</p>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#a0a0a0"
+            stroke-width="2"
+            style="flex-shrink: 0; margin-right: 8px"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            class="search-input"
+            id="searchInput"
+            type="text"
+            placeholder="Search for your name"
+            autocomplete="off"
+            spellcheck="false"
+            oninput="onInput(this.value)"
+            onkeydown="if (event.key === 'Enter') checkName();"
+          />
+          <span class="suffix-label">.plume</span>
+          <button class="search-submit" onclick="checkName()">Search</button>
+        </div>
+
+        <!-- Pricing chips -->
+        <div class="pricing-chips">
+          <div class="chip">3 chars <strong>5 PLUME</strong></div>
+          <div class="chip">4 chars <strong>3 PLUME</strong></div>
+          <div class="chip">5+ chars <strong>1 PLUME</strong></div>
+        </div>
+
+        <!-- Wallet warning -->
+        <div class="wallet-warn" id="walletWarn">
+          Connect your wallet to register a domain
+        </div>
+
+        <!-- Result -->
+        <div id="resultCard"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar">
+        <div class="sbar-item">
+          <div class="sbar-val">3</div>
+          <div class="sbar-label">Price Tiers</div>
+        </div>
+        <div class="sbar-item">
+          <div class="sbar-val">60</div>
+          <div class="sbar-label">Max Length</div>
+        </div>
+      </div>
+      <p id="builder">
+        <i>Contributed by <b style="color: #ff3d00">nze.plume</b></i>
+      </p>
+    </main>
+
+    <!-- ── Register Modal ── -->
+    <div class="modal-overlay" id="registerModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <div class="modal-title">Register Domain</div>
+            <div class="modal-sub">
+              Your domain name becomes your display name
+            </div>
+          </div>
+          <button class="modal-x" onclick="closeRegister()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="domain-pill">
+            <div class="domain-pill-icon">
+              <img
+                src="https://cdn.prod.website-files.com/670fc97cba6a0b3f2e579538/697a38ee26b684c74c3f8f4d_Logo.svg"
+                loading="lazy"
+                alt=""
+                class="plume-logo"
+              />
+            </div>
+            <div>
+              <div class="domain-pill-name" id="modalDomain">—</div>
+              <div class="domain-pill-sub">Display name · Domain name</div>
+            </div>
+            <div class="domain-pill-fee" id="modalFee">—</div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Bio</label>
+              <textarea
+                id="regBio"
+                placeholder="Tell the Plume community about yourself…"
+              ></textarea>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Twitter / X</label>
+                <input id="regTwitter" type="text" placeholder="@handle" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeRegister()">Cancel</button>
+          <button class="btn-confirm" onclick="submitRegister()">
+            Register &amp; Pay
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Profile Modal ── -->
+    <div class="modal-overlay" id="profileModal">
+      <div class="modal">
+        <div class="profile-banner">
+          <div class="profile-banner-close">
+            <button class="modal-x" onclick="closeProfile()">✕</button>
+          </div>
+          <div class="profile-av-wrap">
+            <div class="profile-av" id="profileAv">?</div>
+          </div>
+        </div>
+        <div class="profile-info">
+          <div class="profile-domain-name" id="pDomain">—</div>
+          <div class="profile-bio" id="pBio">No bio provided.</div>
+          <div class="profile-stats-row">
+            <div class="pstat">
+              <div class="pstat-val" id="pDomains">0</div>
+              <div class="pstat-lbl">Domains</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-val" id="pTx">0</div>
+              <div class="pstat-lbl">Plume Transactions</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-val" id="pSince">—</div>
+              <div class="pstat-lbl">Member Since</div>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <div class="pmeta">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              </svg>
+              Wallet: <span id="pWallet">—</span>
+            </div>
+            <div class="pmeta" id="pTwitterRow" style="display: none">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"
+                />
+              </svg>
+              Twitter: <span id="pTwitter">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-footer">
+          <button class="btn-close-profile" onclick="closeProfile()">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <span class="t-icon" id="tIcon">✓</span>
+      <span id="tMsg">Success</span>
+    </div>
+
+    <!-- Ethers v5.7 browser build — must load before the script below -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

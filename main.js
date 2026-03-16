@@ -1,4 +1,4 @@
-  const CONTRACT_ADDRESS = '0xf0dc019ddf8c0f4bf291e1be6f8ea8ae9f1ef4dd';
+  const CONTRACT_ADDRESS = "0x6716B05336d0c380b4308f0a8f4F208556367d3A";
 
   // Correct hex chain IDs: 98866 = 0x182B2 (Mainnet), 98867 = 0x182B3 (Testnet)
   const PLUME_MAINNET = { chainId: '0x182B2', name: 'Plume Mainnet', rpc: 'https://rpc.plume.org',         explorer: 'https://explorer.plume.org' };
@@ -181,11 +181,6 @@
         },
         {
           internalType: "string",
-          name: "avatarUrl",
-          type: "string",
-        },
-        {
-          internalType: "string",
           name: "twitterHandle",
           type: "string",
         },
@@ -218,11 +213,6 @@
         {
           internalType: "string",
           name: "bio",
-          type: "string",
-        },
-        {
-          internalType: "string",
-          name: "avatarUrl",
           type: "string",
         },
         {
@@ -285,11 +275,6 @@
             },
             {
               internalType: "string",
-              name: "avatarUrl",
-              type: "string",
-            },
-            {
-              internalType: "string",
               name: "twitterHandle",
               type: "string",
             },
@@ -337,11 +322,6 @@
             {
               internalType: "string",
               name: "bio",
-              type: "string",
-            },
-            {
-              internalType: "string",
-              name: "avatarUrl",
               type: "string",
             },
             {
@@ -755,7 +735,7 @@
     document.getElementById('modalDomain').textContent = label + '.plume';
     // v5: ethers.utils.formatEther
     document.getElementById('modalFee').textContent = ethers.utils.formatEther(feeWei) + ' PLUME';
-    ['regBio','regAvatar','regTwitter'].forEach(id => document.getElementById(id).value = '');
+    ['regBio','regTwitter'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('registerModal').classList.add('open');
   }
 
@@ -767,7 +747,6 @@
     if (!contract) { showToast('Wallet not connected', 'error'); return; }
 
     const bio     = document.getElementById('regBio').value.trim();
-    const avatar  = document.getElementById('regAvatar').value.trim();
     const twitter = document.getElementById('regTwitter').value.trim();
 
     // Fetch real on-chain tx count for the profile field
@@ -784,7 +763,6 @@
       const tx = await contract.register(
         pendingLabel,
         bio,
-        avatar,
         twitter,
         // v5: ethers.BigNumber.from  (NOT BigInt)
         { value: ethers.BigNumber.from(pendingFeeWei) }

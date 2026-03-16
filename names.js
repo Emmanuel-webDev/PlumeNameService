@@ -1,4 +1,4 @@
-const CONTRACT_ADDRESS = "0xf0dc019ddf8c0f4bf291e1be6f8ea8ae9f1ef4dd";
+const CONTRACT_ADDRESS = "0x6716B05336d0c380b4308f0a8f4F208556367d3A";
 
 // Correct hex chain IDs: 98866 = 0x182B2 (Mainnet), 98867 = 0x182B3 (Testnet)
 const PLUME_MAINNET = {
@@ -641,9 +641,12 @@ function renderNames(names, profiles) {
       return `
         <div class="name-card">
           <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3C9 3 6 5.5 6 9c0 2.5 1.5 4.5 3.5 5.5L8 20h8l-1.5-5.5C16.5 13.5 18 11.5 18 9c0-3.5-3-6-6-6z" fill="var(--plume-red)" opacity="0.8"/>
-            </svg>
+            <img
+            src="https://cdn.prod.website-files.com/670fc97cba6a0b3f2e579538/697a38ee26b684c74c3f8f4d_Logo.svg"
+            loading="lazy"
+            alt=""
+            class="plume-logo"
+          />
           </div>
           <div class="card-domain">${fullDomain}</div>
           <div class="card-label">.plume domain</div>
